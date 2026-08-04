@@ -31,11 +31,13 @@ using (var scope = app.Services.CreateScope())
 }
 
 // ---------- Middleware ----------
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+//if (app.Environment.IsDevelopment())
+//{
+//    app.UseSwagger();
+//    app.UseSwaggerUI();
+//}
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();      // serves wwwroot/resume/*.pdf directly at /resume/...
