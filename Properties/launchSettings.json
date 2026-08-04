@@ -1,0 +1,25 @@
+//{
+//  "profiles": {
+//    "PortfolioApi": {
+//      "commandName": "Project",
+//      "launchBrowser": true,
+//      "environmentVariables": {
+//        "ASPNETCORE_ENVIRONMENT": "Development"
+//      },
+//      "applicationUrl": "https://localhost:63169;http://localhost:63170"
+//    }
+//  }
+//}
+{
+  "profiles": {
+    "PortfolioApi": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "https://localhost:63169;http://localhost:63170",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
