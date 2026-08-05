@@ -18,7 +18,7 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins(
             "http://localhost:5173",
-            "https://shanmugamportfolio.runasp.net"
+            "https://shanmuganathan-portfolio26-rho.vercel.app"
         )
         .AllowAnyHeader()
         .AllowAnyMethod();
