@@ -12,14 +12,17 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<PortfolioDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("PortfolioDb")));
 
-//var allowedOrigin = builder.Configuration["Cors:AllowedOrigin"] ?? "http://localhost:5173";
-var allowedOrigin = builder.Configuration["Cors:AllowedOrigin"] ?? "https://shanmugamportfolio.runasp.net/api";
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("ReactFrontend", policy =>
-        policy.WithOrigins(allowedOrigin)
-              .AllowAnyHeader()
-              .AllowAnyMethod());
+    {
+        policy.WithOrigins(
+            "http://localhost:5173",
+            "https://shanmugamportfolio.runasp.net"
+        )
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+    });
 });
 
 var app = builder.Build();
