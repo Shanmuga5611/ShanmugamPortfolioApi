@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PortfolioApi.Data;
+using PortfolioApi.Services;
 
 namespace PortfolioApi.Controllers;
 
@@ -9,10 +10,12 @@ namespace PortfolioApi.Controllers;
 public class PortfolioController : ControllerBase
 {
     private readonly PortfolioDbContext _db;
+    private readonly ResumePdfService _resumePdf;
 
-    public PortfolioController(PortfolioDbContext db)
+    public PortfolioController(PortfolioDbContext db, ResumePdfService resumePdf)
     {
         _db = db;
+        _resumePdf = resumePdf;
     }
 
     // GET api/portfolio  -> everything in one call (used by React home page)
@@ -54,15 +57,11 @@ public class PortfolioController : ControllerBase
     public async Task<IActionResult> GetProjects() =>
         Ok(await _db.KeyProjects.OrderBy(x => x.SortOrder).ToListAsync());
 
-    // GET api/portfolio/resume -> streams the resume PDF for download
+    // GET api/portfolio/resume -> builds the PDF live from current DB content (no static file)
     [HttpGet("resume")]
-    public IActionResult DownloadResume()
+    public async Task<IActionResult> DownloadResume()
     {
-        var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "resume", "Shanmuganathan_K_Resume.pdf");
-        if (!System.IO.File.Exists(path))
-            return NotFound("Resume file not found on server.");
-
-        var stream = System.IO.File.OpenRead(path);
-        return File(stream, "application/pdf", "Shanmuganathan_K_Resume.pdf");
+        var pdfBytes = await _resumePdf.GenerateAsync();
+        return File(pdfBytes, "application/pdf", "Shanmuganathan_K_Resume.pdf");
     }
 }
