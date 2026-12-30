@@ -11,9 +11,20 @@ public class PortfolioDbContext : DbContext
     public DbSet<ProfessionalSummary> ProfessionalSummaries => Set<ProfessionalSummary>();
     public DbSet<TechnicalSkill> TechnicalSkills => Set<TechnicalSkill>();
     public DbSet<KeyProject> KeyProjects => Set<KeyProject>();
+    public DbSet<PortfolioSetting> PortfolioSettings => Set<PortfolioSetting>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<PortfolioSetting>()
+            .Property(x => x.Id)
+            .ValueGeneratedNever();
+        modelBuilder.Entity<PortfolioSetting>()
+            .Property(x => x.ExperienceTitle)
+            .HasMaxLength(160);
+        modelBuilder.Entity<PortfolioSetting>().HasData(
+            new PortfolioSetting { Id = 1, ExperienceTitle = "3 Years 5 Months (TOTAL: 4 ROLES)" }
+        );
+
         // ---------- Work Experience (Total: 3 years) ----------
         modelBuilder.Entity<WorkExperience>().HasData(
             new WorkExperience { Id = 1, Company = "Kumudham Publication Pvt Ltd", Duration = "May 2026 - Present", Role = "Jr. .NET Developer - ERP (Advt, Material, Circulation, HR, Finance), VB.NET Desktop, Web API", SortOrder = 1 },

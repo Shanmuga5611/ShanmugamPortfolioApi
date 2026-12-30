@@ -21,6 +21,10 @@ public class PortfolioController : ControllerBase
     {
         var result = new
         {
+            experienceTitle = await _db.PortfolioSettings
+                .Where(x => x.Id == 1)
+                .Select(x => x.ExperienceTitle)
+                .FirstOrDefaultAsync() ?? "3 Years 5 Months (TOTAL: 4 ROLES)",
             summary = await _db.ProfessionalSummaries.OrderBy(x => x.SortOrder).ToListAsync(),
             experience = await _db.WorkExperiences.OrderBy(x => x.SortOrder).ToListAsync(),
             skills = await _db.TechnicalSkills.OrderBy(x => x.SortOrder).ToListAsync(),

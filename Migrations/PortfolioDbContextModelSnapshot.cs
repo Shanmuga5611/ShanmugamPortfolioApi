@@ -140,6 +140,29 @@ namespace PortfolioApi.Migrations
                         });
                 });
 
+            modelBuilder.Entity("PortfolioApi.Models.PortfolioSetting", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedNever()
+                        .HasColumnType("int");
+
+                    b.Property<string>("ExperienceTitle")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PortfolioSettings");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ExperienceTitle = "3 Years 5 Months (TOTAL: 4 ROLES)"
+                        });
+                });
+
             modelBuilder.Entity("PortfolioApi.Models.TechnicalSkill", b =>
                 {
                     b.Property<int>("Id")
